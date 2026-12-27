@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junior Word Adventure — The Final Mission</title>
+  <link rel="icon" href="assets/images/mascot.svg">
+
+  <!-- Bootstrap 5, Bootstrap Icons, dan huruf Baloo 2 (butuh internet) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5.0.0/latin-500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5.0.0/latin-800.css">
+
+  <!-- Gaya tampilan game -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!--
+    CARA KERJA HALAMAN
+    Setiap halaman game adalah satu <section class="page">.
+    Alamat #landing, #setup, #map, #mission-1 sampai #mission-4, #final,
+    dan #recap menentukan halaman yang tampil.
+    Untuk pindah halaman cukup pakai link biasa, contoh: <a href="#setup">.
+  -->
+  <!-- ========== HEADER PERMAINAN (tampil di Mission Map dan halaman misi) ========== -->
+  <header id="gameHeader" class="game-header d-none">
+    <div class="container">
+      <a href="#map" id="headerBack" class="header-back"><i class="bi bi-arrow-left"></i> Peta</a>
+
+      <span class="header-logo">
+        <img src="assets/images/mascot.svg" alt="">
+        <span>Junior Word<br>Adventure</span>
+      </span>
+
+      <div class="header-player">
+        <img id="headerAvatar" src="" alt="">
+        <div>
+          <strong id="headerName"></strong>
+          <span id="headerMessage"></span>
+        </div>
+      </div>
+
+      <div id="headerProgress" class="header-progress">
+        <span id="progressText"></span>
+        <div class="progress" role="progressbar" aria-label="Progress petualangan" aria-valuemin="0" aria-valuemax="100">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <span class="header-stars"><i class="bi bi-star-fill"></i> <span>Bintang: <strong id="headerStars"></strong></span></span>
+    </div>
+  </header>
+
+  <main id="app" class="container">
+
+    <!-- ========== LANDING PAGE ========== -->
+    <section id="page-landing" class="page landing">
+
+      <h1 class="landing-title">
+        <span class="title-main">Junior Word<br>Adventure</span>
+        <span class="title-sub">The Final Mission</span>
+      </h1>
+
+      <div class="landing-art">
+        <img class="landing-hero" src="assets/images/hero.svg" alt="Dua anak belajar memakai laptop, dikelilingi buku, bintang, pensil, dan trofi">
+        <img class="landing-mascot" src="assets/images/mascot.svg" alt="Maskot komputer melambaikan tangan">
+      </div>
+
+      <div class="landing-body">
+        <p class="tagline">Petualangan Terakhirmu untuk Menjadi Microsoft Word Champion!</p>
+        <p>Siap membuktikan kemampuanmu menggunakan Microsoft Word? Selesaikan setiap tantangan, kumpulkan bintang, dan jadilah juara!</p>
+
+        <div class="landing-buttons">
+          <a href="#setup" class="btn btn-game btn-game-blue">
+            <i class="bi bi-play-fill"></i> MULAI PETUALANGAN
+          </a>
+          <button type="button" class="btn btn-game btn-game-white" data-bs-toggle="modal" data-bs-target="#aboutModal">
+            TENTANG GAME
+          </button>
+        </div>
+
+        <ul class="game-facts">
+          <li><i class="bi bi-map-fill text-ungu"></i> <span><strong>4</strong> Misi Petualangan</span></li>
+          <li><i class="bi bi-star-fill text-kuning"></i> <span><strong>5</strong> Bintang Maksimal</span></li>
+          <li><i class="bi bi-trophy-fill text-kuning"></i> <span><strong>1</strong> Gelar Juara</span></li>
+        </ul>
+        <a href="#recap" class="recap-link"><i class="bi bi-table"></i> REKAP PEMAIN (untuk guru)</a>
+      </div>
+    </section>
+
+    <!-- ========== PLAYER SETUP ========== -->
+    <section id="page-setup" class="page d-none">
+      <a href="#landing" class="btn btn-game btn-game-white btn-back">
+        <i class="bi bi-arrow-left"></i> Kembali
+      </a>
+
+      <!-- novalidate: pesan kesalahan dibuat sendiri di app.js -->
+      <form id="setupForm" class="setup" novalidate>
+        <div class="setup-choices">
+
+          <div class="mascot-talk">
+            <img src="assets/images/mascot.svg" alt="">
+            <label for="playerName" class="speech-bubble">Siapa nama petualang hari ini?</label>
+          </div>
+
+          <div class="name-field">
+            <input type="text" id="playerName" class="form-control" placeholder="Tulis nama panggilanmu" autocomplete="off" aria-describedby="nameError nameCounter">
+            <span id="nameCounter" class="name-counter">0/20</span>
+          </div>
+          <p id="nameError" class="error-message" role="alert"></p>
+
+          <fieldset>
+            <legend>Pilih avatarmu</legend>
+            <!-- Kartu avatar dibuat oleh app.js dari daftar AVATARS di data.js -->
+            <div id="avatarList" class="avatar-list"></div>
+            <p id="avatarError" class="error-message" role="alert"></p>
+          </fieldset>
+        </div>
+
+        <div class="player-preview">
+          <h2>Halo, <span id="previewName">Petualang</span>!</h2>
+          <div class="preview-avatar">
+            <span id="previewEmpty" aria-hidden="true">?</span>
+            <img id="previewAvatar" class="d-none" src="" alt="">
+          </div>
+          <p>Petualanganmu akan segera dimulai!</p>
+          <button type="submit" class="btn btn-game btn-game-blue">
+            <i class="bi bi-rocket-takeoff-fill"></i> MULAI MISI!
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========== MISSION MAP ========== -->
+    <section id="page-map" class="page d-none">
+      <div class="mascot-talk map-story">
+        <img src="assets/images/mascot.svg" alt="">
+        <h1 class="speech-bubble">Petualangan telah dimulai! Ada empat tantangan yang harus kamu selesaikan untuk mendapatkan gelar Word Champion.</h1>
+        <!-- Muncul setelah semua misi selesai -->
+        <a href="#final" id="mapFinalLink" class="btn btn-game btn-game-blue d-none">
+          <i class="bi bi-trophy-fill"></i> HALAMAN JUARA
+        </a>
+      </div>
+
+      <div class="mission-map">
+        <!-- Jalur antar pulau. Garis menjadi kuning setelah misi asalnya selesai. -->
+        <svg class="map-route" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+          <path data-from-mission="1" d="M130 105 C145 15 250 5 300 105"></path>
+          <path data-from-mission="2" d="M468 115 C505 30 595 25 622 105"></path>
+          <path data-from-mission="3" d="M640 105 C655 15 750 5 800 115"></path>
+        </svg>
+
+        <!-- Empat pulau misi dibuat oleh app.js dari daftar MISSIONS di data.js -->
+        <ol id="missionList" class="mission-list"></ol>
+      </div>
+
+      <p class="map-footer">
+        <a href="#setup"><i class="bi bi-people-fill"></i> Ganti Pemain</a>
+      </p>
+    </section>
+
+    <!-- ========== MISI 1: KENALI MICROSOFT WORD ==========
+         Terdiri dari 4 langkah. Hanya satu .mission-step yang tampil dalam satu waktu.
+         Soalnya ada di QUIZ_QUESTIONS (data.js), logikanya di bagian 6 app.js. -->
+    <section id="page-mission-1" class="page d-none">
+
+      <!-- Langkah 1: sapaan Wordy -->
+      <div id="quizIntro" class="mission-step mission-intro">
+        <h1>Kenali Microsoft Word</h1>
+        <p class="mission-subtitle">Apakah kamu sudah mengenal semua alat rahasia Microsoft Word?</p>
+        <div class="mascot-talk">
+          <img src="assets/images/mascot.svg" alt="Wordy, maskot komputer">
+          <p class="speech-bubble">Halo, petualang! Aku Wordy, teman petualanganmu. Sebelum melanjutkan perjalanan, aku ingin menguji seberapa baik kamu mengenal Microsoft Word. Siap?</p>
+        </div>
+        <p id="quizBestScore" class="mission-best"></p>
+        <button type="button" id="quizStart" class="btn btn-game btn-game-blue">
+          <i class="bi bi-play-fill"></i> AYO MULAI!
+        </button>
+      </div>
+
+      <!-- Langkah 2: satu pertanyaan dalam satu waktu -->
+      <div id="quizQuestion" class="mission-step quiz-card d-none">
+        <div class="quiz-progress">
+          <strong id="quizNumber"></strong>
+          <div class="progress" role="progressbar" aria-label="Progress quiz" aria-valuemin="0" aria-valuemax="10">
+            <div id="quizProgressBar" class="progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <i id="quizIcon" aria-hidden="true"></i>
+          <h1 id="quizText"></h1>
+        </div>
+
+        <div id="quizOptions" class="quiz-options"></div>
+
+        <div id="quizHelp" class="quiz-help">
+          <button type="button" id="quizHintButton" class="btn btn-game btn-game-white">
+            <i class="bi bi-lightbulb-fill"></i> Minta Petunjuk
+          </button>
+          <p id="quizHint" aria-live="polite"></p>
+        </div>
+
+        <div id="quizFeedback" class="quiz-feedback d-none">
+          <i id="quizFeedbackIcon" aria-hidden="true"></i>
+          <div aria-live="polite">
+            <strong id="quizFeedbackTitle"></strong>
+            <p id="quizFeedbackText"></p>
+          </div>
+          <button type="button" id="quizNext" class="btn btn-game btn-game-blue">
+            LANJUTKAN <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Langkah 3: hasil, diisi oleh showMissionResult() -->
+      <div id="quizResult" class="mission-step quiz-card mission-result d-none"></div>
+
+      <!-- Langkah 4: pembahasan semua soal -->
+      <div id="quizReview" class="mission-step quiz-card d-none">
+        <h1>Pembahasan</h1>
+        <ol id="reviewList" class="review-list"></ol>
+        <div class="step-buttons">
+          <button type="button" id="quizBackToResult" class="btn btn-game btn-game-white">KEMBALI KE HASIL</button>
+          <a href="#map" class="btn btn-game btn-game-blue">KEMBALI KE PETA MISI</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MISI 2: TANTANGAN DETEKTIF WORD ==========
+         Kasusnya ada di DETECTIVE_CASES (data.js), logikanya di bagian 7 app.js. -->
+    <section id="page-mission-2" class="page d-none">
+
+      <!-- Langkah 1: cerita pembuka -->
+      <div id="detectiveIntro" class="mission-step mission-intro d-none">
+        <h1>Tantangan Detektif Word</h1>
+        <p class="mission-subtitle">Temukan semua kesalahan sebelum dokumen ini dikumpulkan!</p>
+        <div class="mascot-talk">
+          <img src="assets/images/detective.svg" alt="Detektif Miko, kucing dengan topi detektif dan kaca pembesar">
+          <p class="speech-bubble"><strong>Aku Detektif Miko!</strong><br>Seorang siswa baru saja membuat dokumen menggunakan Microsoft Word. Namun, dokumennya masih berantakan! Bantulah kami menemukan kesalahan dan memperbaikinya.</p>
+        </div>
+        <p id="detectiveBestScore" class="mission-best"></p>
+        <button type="button" id="detectiveStart" class="btn btn-game btn-game-blue">
+          <i class="bi bi-search"></i> MULAI INVESTIGASI!
+        </button>
+      </div>
+
+      <!-- Langkah 2: satu kasus dalam satu waktu -->
+      <div id="detectiveCase" class="mission-step case-board d-none">
+        <div class="case-header">
+          <h1><span id="caseNumber"></span> <span id="caseTitle"></span></h1>
+          <ol id="caseBadges" class="case-badges" aria-label="Hasil setiap kasus"></ol>
+        </div>
+
+        <div class="case-talk">
+          <img src="assets/images/detective.svg" alt="">
+          <div class="speech-bubble" aria-live="polite">
+            <strong id="caseTalkTitle"></strong>
+            <p id="caseTalkText"></p>
+            <button type="button" id="caseNext" class="btn btn-game btn-game-blue"></button>
+          </div>
+        </div>
+
+        <!-- Dokumen yang diselidiki, digambar oleh renderDocument() -->
+        <div id="caseDocument" class="word-window"></div>
+
+        <div id="caseTools" class="case-tools"></div>
+      </div>
+
+      <!-- Langkah 3: hasil, diisi oleh showMissionResult() -->
+      <div id="detectiveResult" class="mission-step quiz-card mission-result d-none"></div>
+
+      <!-- Langkah 4: pembahasan, dokumen sebelum dan sesudah diperbaiki -->
+      <div id="detectiveReview" class="mission-step quiz-card d-none">
+        <h1>Berkas Kasus</h1>
+        <ol id="caseReviewList" class="review-list"></ol>
+        <div class="step-buttons">
+          <button type="button" id="detectiveBackToResult" class="btn btn-game btn-game-white">KEMBALI KE HASIL</button>
+          <a href="#map" class="btn btn-game btn-game-blue">KEMBALI KE PETA MISI</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MISI 3: PRAKTIK LANGSUNG DI MICROSOFT WORD ==========
+         Isi tugasnya ada di POSTER_PROJECT dan POSTER_CHECKLIST (data.js),
+         logikanya di bagian 8 app.js. -->
+    <section id="page-mission-3" class="page d-none">
+
+      <!-- Langkah 1: cerita pembuka -->
+      <div id="posterIntro" class="mission-step mission-intro poster-intro d-none">
+        <h1>Praktik Langsung di Microsoft Word</h1>
+        <p class="mission-subtitle">Sekarang buktikan bahwa kamu bisa membuat dokumen sendiri!</p>
+        <div class="mascot-talk">
+          <img src="assets/images/hero.svg" alt="Anak-anak memakai komputer, dikelilingi dokumen, pensil, dan buku">
+          <p class="speech-bubble">Selamat! Kamu telah berhasil melewati dua tantangan pertama. Sekarang saatnya menggunakan Microsoft Word secara langsung. Buatlah sebuah poster sederhana tentang dirimu sendiri!</p>
+        </div>
+        <button type="button" id="posterStart" class="btn btn-game btn-game-blue">
+          <i class="bi bi-clipboard-check-fill"></i> LIHAT TUGAS SAYA!
+        </button>
+      </div>
+
+      <!-- Langkah 2: lembar tugas dan checklist -->
+      <div id="posterTask" class="mission-step poster-task d-none">
+        <p id="posterReviseMessage" class="revise-message d-none">
+          <img src="assets/images/mascot.svg" alt="">
+          <span><strong>Sedikit lagi!</strong> Gurumu menemukan bagian yang perlu dirapikan. Perbaiki postermu di Word, lalu kumpulkan lagi, ya. Kamu pasti bisa!</span>
+        </p>
+
+        <article class="task-card">
+          <header class="task-header">
+            <div>
+              <h1 id="posterName"></h1>
+              <p id="posterDescription"></p>
+              <button type="button" class="btn btn-game btn-game-blue" data-bs-toggle="modal" data-bs-target="#posterModal">
+                <i class="bi bi-eye-fill"></i> LIHAT CONTOH POSTER
+              </button>
+            </div>
+            <div id="posterThumbnail" class="word-window poster-thumbnail" aria-hidden="true"></div>
+          </header>
+
+          <h2>Isi postermu</h2>
+          <ol id="posterContents" class="task-tiles"></ol>
+
+          <h2>Cara menghiasnya di Word</h2>
+          <ol id="posterFormats" class="task-tiles"></ol>
+
+          <div class="task-extras">
+            <h2>Sudah selesai duluan? Coba tantangan bonus!</h2>
+            <p>Bonus ini boleh dilewati.</p>
+            <ul id="posterExtras"></ul>
+          </div>
+        </article>
+
+        <form id="posterChecklistForm" class="checklist-card">
+          <h2>Checklist Misi</h2>
+          <p>Kerjakan di Word, lalu centang di sini.</p>
+          <div class="quiz-progress">
+            <strong id="checklistCount"></strong>
+            <div class="progress" role="progressbar" aria-label="Progress checklist" aria-valuemin="0">
+              <div id="checklistBar" class="progress-bar"></div>
+            </div>
+          </div>
+          <div id="posterChecklist"></div>
+          <button type="submit" id="posterSubmit" class="btn btn-game btn-game-blue">SAYA SUDAH SELESAI!</button>
+          <p id="posterSubmitHint" class="checklist-hint">Tombol ini aktif setelah semua tugas dicentang.</p>
+        </form>
+      </div>
+
+      <!-- Langkah 3: menunggu guru memeriksa dokumen Word -->
+      <div id="posterWaiting" class="mission-step mission-intro d-none">
+        <h1>Panggil Gurumu!</h1>
+        <div class="mascot-talk">
+          <img src="assets/images/mascot.svg" alt="Wordy, maskot komputer">
+          <p class="speech-bubble"><strong>Hebat! Sekarang tunjukkan dokumen Word kamu kepada guru.</strong><br>Buka file postermu di Microsoft Word. Guru akan memeriksanya langsung di sana, karena aku tidak bisa membaca dokumen Word.</p>
+        </div>
+        <div class="step-buttons">
+          <button type="button" id="posterBackToTask" class="btn btn-game btn-game-white">KEMBALI KE TUGAS</button>
+          <button type="button" class="btn btn-game btn-game-blue" data-bs-toggle="modal" data-bs-target="#teacherModal">
+            <i class="bi bi-person-check-fill"></i> VALIDASI GURU
+          </button>
+        </div>
+      </div>
+
+      <!-- Langkah 4: poster diterima guru -->
+      <div id="posterComplete" class="mission-step quiz-card mission-result d-none">
+        <div class="star-show">
+          <i class="bi bi-star-fill"></i>
+          <i class="bi bi-star-fill"></i>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <h1>MISSION COMPLETED!</h1>
+        <p class="complete-message">Selamat! Kamu berhasil membuat poster menggunakan Microsoft Word!</p>
+        <p>Gurumu sudah memeriksa posternya. Kamu mendapat 2 bintang, dan Misi 4 sudah terbuka di peta.</p>
+        <div class="step-buttons">
+          <a href="#map" class="btn btn-game btn-game-blue">KEMBALI KE PETA MISI</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MISI 4: WORD CHAMPION CHALLENGE ==========
+         Soalnya ada di CHAMPION_CHALLENGES (data.js), logikanya di bagian 9 app.js. -->
+    <section id="page-mission-4" class="page d-none">
+
+      <!-- Langkah 1: cerita pembuka -->
+      <div id="championIntro" class="mission-step mission-intro d-none">
+        <h1>Word Champion Challenge</h1>
+        <p class="mission-subtitle">Ini tantangan terakhirmu! Bisakah kamu menjadi Word Champion?</p>
+        <div class="mascot-talk">
+          <img src="assets/images/mascot-trophy.svg" alt="Wordy mengangkat trofi">
+          <p class="speech-bubble">Kamu sudah melewati banyak tantangan! Sekarang kita sampai di tantangan terakhir. Jawab lima pertanyaan bonus untuk mendapatkan satu bintang tambahan!</p>
+        </div>
+        <p id="championBestScore" class="mission-best"></p>
+        <button type="button" id="championStart" class="btn btn-game btn-game-blue">
+          <i class="bi bi-trophy-fill"></i> TERIMA TANTANGAN!
+        </button>
+      </div>
+
+      <!-- Langkah 2: satu kartu tantangan dalam satu waktu -->
+      <div id="championChallenge" class="mission-step d-none">
+        <!-- Jalan menuju trofi, sekaligus penunjuk progress -->
+        <ol id="trophyRoad" class="trophy-road" aria-label="Perjalanan menuju trofi"></ol>
+
+        <div id="challengeCard" class="challenge-card">
+          <div class="laptop" aria-hidden="true">
+            <div class="laptop-screen">
+              <i id="challengeIcon"></i>
+              <div id="challengeText"></div>
+              <span id="challengeNote"></span>
+            </div>
+          </div>
+
+          <div class="challenge-talk">
+            <span id="challengeNumber" class="challenge-number"></span>
+            <h1 id="challengeQuestion"></h1>
+            <div id="challengeFeedback" class="challenge-feedback d-none">
+              <div aria-live="polite">
+                <strong id="challengeFeedbackTitle"></strong>
+                <p id="challengeFeedbackText"></p>
+              </div>
+              <button type="button" id="challengeNext" class="btn btn-game btn-game-blue"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="challengeOptions" class="challenge-options"></div>
+      </div>
+
+      <!-- Langkah 3: hasil, diisi oleh showMissionResult() -->
+      <div id="championResult" class="mission-step quiz-card mission-result d-none"></div>
+
+      <!-- Langkah 4: pembahasan -->
+      <div id="championReview" class="mission-step quiz-card d-none">
+        <h1>Pembahasan</h1>
+        <ol id="championReviewList" class="review-list"></ol>
+        <div class="step-buttons">
+          <button type="button" id="championBackToResult" class="btn btn-game btn-game-white">KEMBALI KE HASIL</button>
+          <a href="#map" class="btn btn-game btn-game-blue">KEMBALI KE PETA MISI</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FINAL PAGE ==========
+         Hanya bisa dibuka setelah semua misi selesai. Logikanya di bagian 10 app.js. -->
+    <section id="page-final" class="page d-none">
+      <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+      <div class="final-hero">
+        <img src="assets/images/winners.svg" alt="Dua anak merayakan kemenangan bersama trofi besar">
+        <div>
+          <h1>CONGRATULATIONS!</h1>
+          <p class="tagline">Kamu berhasil menyelesaikan Junior Word Adventure!</p>
+          <p>Perjalananmu telah selesai! Kamu sudah belajar, menyelesaikan tantangan, dan membuat karya sendiri menggunakan Microsoft Word.</p>
+        </div>
+      </div>
+
+      <!-- Nama, gelar, bintang, dan nilai pemain. Diisi oleh renderPlayerResult() -->
+      <div id="finalResult" class="player-result"></div>
+
+      <div class="step-buttons final-buttons">
+        <button type="button" id="printCertificate" class="btn btn-game btn-game-blue">
+          <i class="bi bi-printer-fill"></i> CETAK SERTIFIKAT
+        </button>
+        <a href="#recap" class="btn btn-game btn-game-white">KEMBALI KE REKAP KELAS</a>
+        <button type="button" id="nextPlayer" class="btn btn-game btn-game-green">
+          <i class="bi bi-person-plus-fill"></i> MULAI PEMAIN BERIKUTNYA
+        </button>
+      </div>
+
+      <!-- Pratinjau sertifikat, diisi oleh renderCertificate() -->
+      <h2 class="certificate-heading">Ini sertifikatmu!</h2>
+      <div id="certificatePreview" class="certificate-preview"></div>
+    </section>
+
+    <!-- ========== REKAP KELAS (untuk guru) ========== -->
+    <section id="page-recap" class="page d-none">
+      <a id="recapBack" href="#landing" class="btn btn-game btn-game-white btn-back"></a>
+
+      <div class="quiz-card recap-card">
+        <h1>Rekap Kelas</h1>
+        <p>Halaman ini untuk guru. Isinya semua pemain yang sudah menyelesaikan permainan di komputer ini.</p>
+        <div id="recapTable" class="table-responsive"></div>
+        <div id="recapButtons" class="step-buttons">
+          <button type="button" id="printRecap" class="btn btn-game btn-game-blue">
+            <i class="bi bi-printer-fill"></i> CETAK REKAP KELAS
+          </button>
+          <button type="button" class="btn btn-game btn-game-white" data-bs-toggle="modal" data-bs-target="#deleteRecapModal">
+            <i class="bi bi-trash3-fill"></i> HAPUS REKAP
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CATATAN MODAL: jangan tambahkan class "fade" pada modal.
+       Selama animasi fade berjalan, Bootstrap mengabaikan perintah menutup,
+       sehingga modal bisa tersangkut jika tombolnya diklik terlalu cepat.
+       Animasi munculnya sudah diatur di style.css. -->
+
+  <!-- ========== MODAL TENTANG GAME ========== -->
+  <div class="modal game-modal" id="aboutModal" tabindex="-1" aria-labelledby="aboutTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <img class="modal-mascot" src="assets/images/mascot.svg" alt="">
+        <h2 id="aboutTitle">Tentang Game</h2>
+        <p>Kamu adalah anggota <strong>Junior Computer Club</strong>. Tugas terakhirmu: buktikan bahwa kamu jago memakai Microsoft Word!</p>
+        <ul>
+          <li><i class="bi bi-map-fill text-ungu"></i> Selesaikan 4 misi secara berurutan.</li>
+          <li><i class="bi bi-star-fill text-kuning"></i> Kumpulkan bintang, paling banyak 5.</li>
+          <li><i class="bi bi-trophy-fill text-kuning"></i> Raih gelar Microsoft Word Champion.</li>
+        </ul>
+        <p>Tidak apa-apa kalau salah. Coba lagi dan terus belajar!</p>
+        <button type="button" class="btn btn-game btn-game-blue" data-bs-dismiss="modal">Oke, aku siap!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL MISI 3: CONTOH POSTER ========== -->
+  <div class="modal game-modal" id="posterModal" tabindex="-1" aria-labelledby="posterModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <h2 id="posterModalTitle">Contoh Poster</h2>
+        <p class="text-center">Ini hanya inspirasi. Tulislah cerita tentang dirimu sendiri, ya!</p>
+        <!-- Diisi oleh renderPosterTask() -->
+        <div id="posterExample" class="word-window"></div>
+        <button type="button" class="btn btn-game btn-game-blue" data-bs-dismiss="modal">Oke, aku mengerti!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL MISI 3: YAKIN SUDAH SELESAI? ========== -->
+  <div class="modal game-modal" id="submitModal" tabindex="-1" aria-labelledby="submitModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <img class="modal-mascot" src="assets/images/mascot.svg" alt="">
+        <h2 id="submitModalTitle">Apakah poster kamu sudah selesai?</h2>
+        <p class="text-center">Pastikan dokumenmu sudah disimpan di Word.</p>
+        <div class="modal-buttons">
+          <button type="button" id="posterConfirmSubmit" class="btn btn-game btn-game-blue">SUDAH, MINTA GURU MEMERIKSA</button>
+          <button type="button" class="btn btn-game btn-game-white" data-bs-dismiss="modal">BELUM, KEMBALI KE TUGAS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL MISI 3: VALIDASI GURU ========== -->
+  <div class="modal game-modal" id="teacherModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="teacherModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        <h2 id="teacherModalTitle">VALIDASI GURU</h2>
+        <p class="teacher-note">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <span>Bagian ini diisi oleh guru. Game tidak bisa membaca dokumen Word, jadi buka dan periksa file Word murid secara langsung.</span>
+        </p>
+        <dl class="teacher-summary">
+          <div><dt>Nama pemain</dt><dd id="teacherPlayerName"></dd></div>
+          <div><dt>Nama project</dt><dd id="teacherProjectName"></dd></div>
+          <div><dt>Checklist murid</dt><dd id="teacherChecklistCount"></dd></div>
+        </dl>
+        <ul id="teacherChecklist" class="teacher-checklist"></ul>
+        <label class="teacher-confirm">
+          <input type="checkbox" id="teacherConfirm">
+          Saya guru, dan saya sudah memeriksa dokumen Word aslinya.
+        </label>
+        <div class="modal-buttons">
+          <button type="button" id="teacherAccept" class="btn btn-game btn-game-green" disabled>HASIL DITERIMA</button>
+          <button type="button" id="teacherRevise" class="btn btn-game btn-game-white" disabled>PERLU DIPERBAIKI</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL REKAP: DETAIL PEMAIN ========== -->
+  <div class="modal game-modal" id="detailModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <h2 id="detailTitle">Detail Pemain</h2>
+        <div id="detailResult" class="player-result"></div>
+        <div class="modal-buttons">
+          <button type="button" id="printDetailCertificate" class="btn btn-game btn-game-blue">CETAK SERTIFIKAT</button>
+          <button type="button" class="btn btn-game btn-game-white" data-bs-dismiss="modal">TUTUP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL REKAP: KONFIRMASI HAPUS ========== -->
+  <div class="modal game-modal" id="deleteRecapModal" tabindex="-1" aria-labelledby="deleteRecapTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <h2 id="deleteRecapTitle">Hapus semua rekap?</h2>
+        <p class="text-center">Hasil semua pemain di rekap ini akan hilang dan tidak bisa dikembalikan. Sebaiknya cetak dulu rekapnya.</p>
+        <div class="modal-buttons">
+          <button type="button" class="btn btn-game btn-game-white" data-bs-dismiss="modal">BATAL</button>
+          <button type="button" id="confirmDeleteRecap" class="btn btn-game btn-game-red">YA, HAPUS REKAP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PESAN SINGKAT DARI MASKOT ========== -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="mascotToast" class="toast mascot-toast" role="alert" data-bs-delay="3500">
+      <img src="assets/images/mascot.svg" alt="">
+      <span id="mascotToastText"></span>
+    </div>
+  </div>
+
+  <!-- ========== AREA CETAK ==========
+       Tidak terlihat di layar. Saat mencetak, hanya isi elemen ini yang keluar di kertas. -->
+  <div id="printArea"></div>
+
+  <!-- Urutan penting: data.js harus dimuat sebelum app.js -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

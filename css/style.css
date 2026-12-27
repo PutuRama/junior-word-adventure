@@ -1,0 +1,2881 @@
+/* =========================================
+   JUNIOR WORD ADVENTURE — Gaya tampilan
+
+   Isi file:
+   1. Warna dan dasar
+   2. Tombol
+   3. Landing Page
+   4. Player Setup
+   5. Header permainan
+   6. Mission Map
+   7. Misi 1: Quiz
+   8. Misi 2: Detektif
+   9. Misi 3: Praktik Langsung
+   10. Misi 4: Champion Challenge
+   11. Final Page dan sertifikat
+   12. Rekap kelas
+   13. Modal
+   14. Animasi
+   15. Layar kecil
+   16. Cetak
+   ========================================= */
+
+
+/* ---------- 1. WARNA DAN DASAR ---------- */
+
+/* Warna utama game. Pakai variabel ini agar warna selalu konsisten. */
+:root {
+  --biru: #2563eb;          /* warna utama */
+  --kuning: #facc15;        /* pencapaian */
+  --ungu: #7c3aed;          /* petualangan */
+  --hijau: #16a34a;         /* keberhasilan */
+  --putih: #ffffff;
+  --biru-pastel: #dbeafe;
+  --kuning-pastel: #fef9c3;
+  --ungu-pastel: #ede9fe;
+  --hijau-pastel: #dcfce7;
+  --teks: #1e2a5a;
+  --biru-tua: #1e40af;
+  --merah: #be123c;         /* pesan kesalahan */
+  --merah-pastel: #ffe4e6;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--biru-pastel);
+  color: var(--teks);
+  font-family: "Baloo 2", "Comic Sans MS", "Trebuchet MS", sans-serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+/* Latar dunia petualangan, tetap diam saat halaman digulir */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/images/background.svg") center bottom / cover no-repeat;
+}
+
+h1, h2, legend, strong {
+  font-weight: 800;
+}
+
+.page {
+  padding: 1.25rem 0;
+  animation: muncul 0.4s ease-out;
+}
+
+.text-ungu { color: var(--ungu); }
+.text-kuning { color: #eab308; }
+
+
+/* ---------- 2. TOMBOL ---------- */
+
+/* Tombol tebal yang terlihat turun saat ditekan */
+.btn-game {
+  --bayangan: var(--biru-tua);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  box-shadow: 0 6px 0 var(--bayangan);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+/* Ikon di dalam tombol sejajar dengan tulisannya */
+.btn-game i {
+  display: flex;
+}
+
+.btn-game:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--bayangan);
+}
+
+.btn-game.btn-game:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--bayangan);
+}
+
+.btn-game:focus-visible {
+  outline: 4px solid var(--kuning);
+  outline-offset: 3px;
+  box-shadow: 0 6px 0 var(--bayangan);
+}
+
+.btn-game-blue,
+.btn-game-blue.btn:is(:hover, :active, :focus-visible) {
+  background-color: var(--biru);
+  color: var(--putih);
+}
+
+.btn-game-white {
+  --bayangan: #a5b4fc;
+  --latar: var(--putih);
+}
+
+/* Di atas kartu putih, tombol putih diberi warna pastel supaya terlihat */
+.player-preview .btn-game-white,
+.quiz-card .btn-game-white,
+.game-modal .btn-game-white {
+  --latar: var(--ungu-pastel);
+}
+
+.btn-game-white,
+.btn-game-white.btn:is(:hover, :active, :focus-visible) {
+  background-color: var(--latar);
+  color: var(--ungu);
+}
+
+
+.btn-game-green {
+  --bayangan: #166534;
+}
+
+.btn-game-green,
+.btn-game-green.btn:is(:hover, :active, :focus-visible) {
+  background-color: #15803d;
+  color: var(--putih);
+}
+
+
+/* ---------- 3. LANDING PAGE ---------- */
+
+.landing {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  grid-template-areas:
+    "judul gambar"
+    "isi   gambar";
+  align-content: center;
+  align-items: center;
+  column-gap: 2rem;
+  min-height: 100vh;
+}
+
+.landing-title {
+  grid-area: judul;
+  align-self: end;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+}
+
+/* Judul bergaya logo game: garis tepi putih dan bayangan biru */
+.title-main {
+  display: block;
+  color: var(--biru);
+  font-size: clamp(2.7rem, 5.4vw, 4.6rem);
+  line-height: 0.92;
+  text-shadow:
+    -3px -3px 0 #fff, 3px -3px 0 #fff, -3px 3px 0 #fff, 3px 3px 0 #fff,
+    0 -4px 0 #fff, 4px 0 0 #fff, -4px 0 0 #fff, 0 4px 0 #fff,
+    0 8px 0 #a5b4fc;
+}
+
+.title-sub {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.25rem 1.25rem 0.1rem;
+  border-radius: 12px;
+  background-color: var(--ungu);
+  color: #fde047;
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  transform: rotate(-2deg);
+}
+
+.landing-body {
+  grid-area: isi;
+  align-self: start;
+}
+
+.tagline {
+  margin-bottom: 0.4rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.landing-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.game-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.game-facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background-color: var(--putih);
+}
+
+.landing-art {
+  grid-area: gambar;
+  position: relative;
+}
+
+.landing-hero {
+  width: 100%;
+}
+
+.landing-mascot {
+  position: absolute;
+  left: -3%;
+  bottom: -3%;
+  width: 29%;
+  animation: melayang 3.5s ease-in-out infinite;
+}
+
+
+/* ---------- 4. PLAYER SETUP ---------- */
+
+.btn-back {
+  padding: 0.35rem 1.1rem;
+  font-size: 1rem;
+}
+
+.setup {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  max-width: 1020px;
+  margin: 1.1rem auto 0;
+}
+
+.setup-choices,
+.player-preview {
+  padding: 1.25rem 1.5rem;
+  border-radius: 28px;
+  background-color: var(--putih);
+}
+
+/* Maskot yang berbicara lewat balon kata */
+.mascot-talk {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.mascot-talk img {
+  width: 84px;
+  animation: melayang 3.5s ease-in-out infinite;
+}
+
+.speech-bubble {
+  position: relative;
+  padding: 0.6rem 1.25rem;
+  border-radius: 20px;
+  background-color: var(--ungu-pastel);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.speech-bubble::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  transform: translateY(-50%);
+  border: 8px solid transparent;
+  border-left-width: 0;
+  border-right: 13px solid var(--ungu-pastel);
+}
+
+.name-field {
+  position: relative;
+}
+
+.name-field input {
+  padding: 0.5rem 4.5rem 0.5rem 1.25rem;
+  border: 3px solid #93c5fd;
+  border-radius: 18px;
+  color: var(--teks);
+  font-size: 1.3rem;
+}
+
+.name-field input::placeholder {
+  color: #64748b;
+}
+
+.name-field input:focus {
+  border-color: var(--biru);
+  box-shadow: 0 0 0 4px var(--biru-pastel);
+}
+
+.name-field input.is-wrong {
+  border-color: var(--merah);
+  animation: goyang 0.35s;
+}
+
+.name-counter {
+  position: absolute;
+  top: 50%;
+  right: 1.1rem;
+  transform: translateY(-50%);
+  color: #64748b;
+  font-size: 1rem;
+}
+
+.is-wrong + .name-counter {
+  color: var(--merah);
+}
+
+.error-message {
+  min-height: 1.5rem;
+  margin: 0.15rem 0 0;
+  color: var(--merah);
+  font-size: 1.05rem;
+}
+
+.setup legend {
+  margin-bottom: 0.4rem;
+  font-size: 1.3rem;
+}
+
+.avatar-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.avatar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 0.6rem 0.4rem 0.3rem;
+  border: 4px solid transparent;
+  border-radius: 22px;
+  background-color: #f1f5ff;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.avatar-card img {
+  width: 92px;
+  max-width: 100%;
+}
+
+.avatar-card:hover {
+  transform: translateY(-3px);
+  background-color: var(--ungu-pastel);
+}
+
+/* Tanda centang, hanya terlihat pada avatar yang dipilih */
+.avatar-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--hijau);
+  color: var(--putih);
+  font-size: 1.3rem;
+  line-height: 32px;
+  text-align: center;
+}
+
+.btn-check:checked + .avatar-card {
+  border-color: var(--hijau);
+  background-color: var(--hijau-pastel);
+}
+
+.btn-check:checked + .avatar-card img {
+  animation: lompat 0.45s ease-out;
+}
+
+.btn-check:checked + .avatar-card .avatar-check {
+  display: block;
+  animation: lompat 0.45s ease-out;
+}
+
+.btn-check:focus-visible + .avatar-card {
+  outline: 4px solid var(--kuning);
+  outline-offset: 2px;
+}
+
+/* Kartu "Halo, ...!" */
+.player-preview {
+  text-align: center;
+}
+
+.player-preview h2 {
+  overflow-wrap: anywhere;
+}
+
+.preview-avatar {
+  display: grid;
+  place-items: center;
+  width: 170px;
+  height: 170px;
+  margin: 0.75rem auto 1rem;
+  border: 6px solid var(--kuning);
+  border-radius: 50%;
+  background-color: var(--kuning-pastel);
+}
+
+.preview-avatar img {
+  width: 100%;
+  animation: melayang 3.5s ease-in-out infinite;
+}
+
+.preview-avatar span {
+  color: #ca8a04;
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+
+/* ---------- 5. HEADER PERMAINAN ---------- */
+
+.game-header {
+  padding: 0.5rem 0;
+  background-color: var(--putih);
+}
+
+.game-header .container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.header-back {
+  padding: 0.25rem 1rem;
+  border-radius: 999px;
+  background-color: var(--ungu-pastel);
+  color: var(--ungu);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.header-back:hover {
+  background-color: #ddd6fe;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--biru);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.header-logo img {
+  width: 44px;
+}
+
+.header-player {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.header-player > img {
+  width: 50px;
+  border: 3px solid var(--kuning);
+  border-radius: 50%;
+}
+
+.header-player strong,
+.header-player span {
+  display: block;
+}
+
+.header-player strong {
+  overflow-wrap: anywhere;
+}
+
+.header-player span {
+  font-size: 1rem;
+}
+
+.header-progress {
+  width: 190px;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.header-progress .progress {
+  height: 14px;
+  border-radius: 999px;
+  background-color: var(--biru-pastel);
+}
+
+.header-progress .progress-bar {
+  border-radius: 999px;
+  background-color: var(--hijau);
+}
+
+.header-stars {
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--kuning-pastel);
+  white-space: nowrap;
+}
+
+.header-stars i,
+.location-status i {
+  color: #eab308;
+}
+
+
+/* ---------- 6. MISSION MAP ---------- */
+
+.map-story {
+  margin-bottom: 0.9rem;
+}
+
+.map-story img {
+  width: 64px;
+}
+
+.map-story .speech-bubble {
+  margin: 0;
+  background-color: var(--putih);
+  max-width: 600px;
+  font-size: 1.15rem;
+  text-wrap: balance;
+}
+
+.map-story .speech-bubble::before {
+  border-right-color: var(--putih);
+}
+
+/* Laut tempat keempat pulau berada */
+.mission-map {
+  position: relative;
+  padding: 1rem;
+  border: 8px solid var(--putih);
+  border-radius: 36px;
+  background: url("../assets/images/sea.svg") center / cover #8fd0fb;
+}
+
+.map-route {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 420px;
+}
+
+.map-route path {
+  fill: none;
+  stroke: var(--putih);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1 17;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-route path.is-open {
+  stroke: var(--kuning);
+  stroke-width: 9;
+}
+
+.mission-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Misi 1 dan 3 lebih rendah supaya jalurnya berkelok */
+.mission-list li:nth-child(odd) {
+  margin-top: 60px;
+}
+
+.location {
+  --warna-misi: var(--biru);
+  display: block;
+  color: var(--teks);
+  text-align: center;
+  text-decoration: none;
+}
+
+.location-2 { --warna-misi: var(--ungu); }
+.location-3 { --warna-misi: #15803d; }
+.location-4 { --warna-misi: #a16207; }
+
+.location:focus-visible {
+  outline: 4px solid var(--kuning);
+  outline-offset: 4px;
+  border-radius: 24px;
+}
+
+.location-art {
+  position: relative;
+  display: block;
+  max-width: 230px;
+  margin: 0 auto;
+  transition: transform 0.2s;
+}
+
+.location:hover .location-art {
+  transform: translateY(-6px) scale(1.04);
+}
+
+.location-island {
+  width: 100%;
+}
+
+.location-badge {
+  position: absolute;
+  top: 0;
+  right: 4%;
+  width: 46px;
+  height: 46px;
+  border: 4px solid var(--putih);
+  border-radius: 50%;
+  background-color: var(--warna-misi);
+  color: var(--putih);
+  font-size: 1.4rem;
+  line-height: 38px;
+}
+
+/* Kapal kertas berisi avatar, menunjukkan posisi pemain */
+.location-boat {
+  position: absolute;
+  bottom: -2%;
+  left: -4%;
+  width: 34%;
+  animation: melayang 3s ease-in-out infinite;
+}
+
+.location-boat img:first-child {
+  width: 100%;
+}
+
+.location-boat img:last-child {
+  position: absolute;
+  top: -16%;
+  left: 18%;
+  width: 64%;
+  border: 3px solid var(--kuning);
+  border-radius: 50%;
+}
+
+.location-info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -4px;
+  padding: 0.55rem 0.75rem 0.7rem;
+  border-radius: 20px;
+  background-color: var(--putih);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.location-info strong {
+  font-size: 1.12rem;
+  line-height: 1.15;
+}
+
+.location-number {
+  color: var(--warna-misi);
+  font-weight: 800;
+}
+
+.location-status {
+  margin-top: 0.4rem;
+  padding: 0.1rem 0.9rem;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+  font-weight: 800;
+}
+
+/* Status LOCKED */
+.is-locked .location-island {
+  filter: grayscale(1) brightness(1.1) contrast(0.75);
+}
+
+.is-locked .location-badge {
+  background-color: #64748b;
+}
+
+.is-locked .location-number {
+  color: #64748b;
+}
+
+.location.is-shaking {
+  animation: goyang 0.35s;
+}
+
+/* Status AVAILABLE */
+.is-available .location-badge {
+  animation: berdenyut 1.4s infinite;
+}
+
+.is-available .location-info {
+  box-shadow: 0 0 0 5px var(--kuning);
+}
+
+.is-available .location-status {
+  background-color: var(--warna-misi);
+  color: var(--putih);
+}
+
+/* Status COMPLETED */
+.is-completed .location-badge {
+  background-color: var(--hijau);
+}
+
+.is-completed .location-status {
+  background-color: var(--hijau-pastel);
+}
+
+.map-footer {
+  margin: 0.9rem 0 0;
+  text-align: center;
+}
+
+.map-footer a {
+  padding: 0.25rem 1.1rem;
+  border-radius: 999px;
+  background-color: var(--putih);
+  color: var(--ungu);
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* Pesan singkat dari maskot */
+.mascot-toast.show {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: auto;
+  max-width: 460px;
+  padding: 0.75rem 1.5rem 0.75rem 1rem;
+  border: 5px solid var(--kuning);
+  border-radius: 26px;
+  background-color: var(--putih);
+  color: var(--teks);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.mascot-toast img {
+  width: 64px;
+}
+
+
+/* ---------- 7. MISI 1: QUIZ ---------- */
+
+.mission-step {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.quiz-card {
+  padding: 1.25rem 1.75rem 1.5rem;
+  border-radius: 28px;
+  background-color: var(--putih);
+}
+
+/* Langkah 1: sapaan Wordy */
+.mission-intro {
+  padding-top: 2vh;
+  text-align: center;
+}
+
+.mission-intro h1 {
+  color: var(--biru);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1;
+  text-wrap: balance;
+  text-transform: uppercase;
+}
+
+.mission-subtitle {
+  font-size: 1.3rem;
+}
+
+.mission-intro .mascot-talk {
+  gap: 2rem;
+  margin: 1.5rem 0;
+}
+
+.mission-intro .mascot-talk img {
+  width: clamp(110px, 24vw, 220px);
+}
+
+.mission-intro .speech-bubble {
+  margin: 0;
+  padding: 1.25rem 1.75rem;
+  background-color: var(--putih);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.mission-intro .speech-bubble::before {
+  border-right-color: var(--putih);
+}
+
+.mission-best {
+  font-weight: 800;
+}
+
+/* Langkah 2: pertanyaan */
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  white-space: nowrap;
+}
+
+.quiz-progress .progress {
+  flex: 1;
+  height: 16px;
+  border-radius: 999px;
+  background-color: var(--biru-pastel);
+}
+
+.quiz-progress .progress-bar {
+  border-radius: 999px;
+  background-color: var(--biru);
+}
+
+.quiz-question {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 1.1rem 0;
+}
+
+.quiz-question i {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  background-color: var(--ungu-pastel);
+  color: var(--ungu);
+  font-size: 3rem;
+}
+
+.quiz-question h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 74px;
+  padding: 0.6rem 1rem;
+  border: 4px solid #c7d8fb;
+  border-radius: 20px;
+  background-color: #f5f8ff;
+  color: var(--teks);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  text-align: left;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.quiz-option:enabled:hover {
+  transform: translateY(-3px);
+  border-color: var(--biru);
+}
+
+.quiz-option:focus-visible {
+  outline: 4px solid var(--kuning);
+  outline-offset: 2px;
+}
+
+.option-letter {
+  flex-shrink: 0;
+  width: 42px;
+  border-radius: 50%;
+  background-color: var(--biru);
+  color: var(--putih);
+  font-weight: 800;
+  line-height: 42px;
+  text-align: center;
+}
+
+.option-mark {
+  margin-left: auto;
+  font-size: 1.7rem;
+  animation: lompat 0.45s ease-out;
+}
+
+/* Setelah dijawab: pilihan lain meredup, benar hijau, salah merah */
+.quiz-option:disabled {
+  color: #64748b;
+}
+
+.quiz-option:disabled .option-letter {
+  background-color: #94a3b8;
+}
+
+.quiz-option.is-correct {
+  border-color: var(--hijau);
+  background-color: var(--hijau-pastel);
+  color: var(--teks);
+}
+
+.quiz-option.is-correct .option-letter {
+  background-color: var(--hijau);
+}
+
+.quiz-option.is-correct .option-mark {
+  color: var(--hijau);
+}
+
+.quiz-option.is-correct .bi-star-fill {
+  color: #eab308;
+}
+
+.quiz-option.is-incorrect {
+  border-color: var(--merah);
+  background-color: var(--merah-pastel);
+  color: var(--teks);
+}
+
+.quiz-option.is-incorrect .option-letter {
+  background-color: var(--merah);
+}
+
+.quiz-option.is-incorrect .option-mark {
+  color: var(--merah);
+}
+
+.quiz-help {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 60px;
+  margin-top: 1.1rem;
+}
+
+.quiz-help .btn {
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.quiz-help p {
+  margin: 0;
+}
+
+.quiz-feedback {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 1.1rem;
+  padding: 0.8rem 1.25rem 1rem;
+  border-radius: 22px;
+  background-color: var(--kuning-pastel);
+  animation: muncul 0.3s ease-out;
+}
+
+.quiz-feedback.is-correct {
+  background-color: var(--hijau-pastel);
+}
+
+.quiz-feedback > i {
+  color: #eab308;
+  font-size: 2.6rem;
+  animation: lompat 0.5s ease-out;
+}
+
+.quiz-feedback strong {
+  font-size: 1.3rem;
+}
+
+.quiz-feedback p {
+  margin: 0;
+}
+
+.quiz-feedback .btn {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Langkah 3: hasil */
+.mission-result {
+  text-align: center;
+}
+
+/* Bintang besar yang dikelilingi 8 bintang kecil beterbangan */
+.star-show {
+  position: relative;
+  height: 130px;
+}
+
+.star-show i {
+  display: inline-block;
+  color: var(--kuning);
+  font-size: 7rem;
+  line-height: 130px;
+  animation: bintang-datang 0.8s ease-out;
+}
+
+.star-show .bi-star {
+  color: #94a3b8;
+}
+
+.star-show span {
+  --arah: 0deg;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  opacity: 0;
+  animation: bintang-terbang 1.3s ease-out 0.45s 2;
+}
+
+.star-show span::before {
+  content: "★";
+  color: var(--kuning);
+  font-size: 1.8rem;
+}
+
+.star-show span:nth-of-type(2) { --arah: 45deg; }
+.star-show span:nth-of-type(3) { --arah: 90deg; }
+.star-show span:nth-of-type(4) { --arah: 135deg; }
+.star-show span:nth-of-type(5) { --arah: 180deg; }
+.star-show span:nth-of-type(6) { --arah: 225deg; }
+.star-show span:nth-of-type(7) { --arah: 270deg; }
+.star-show span:nth-of-type(8) { --arah: 315deg; }
+
+.star-show span:nth-of-type(even)::before {
+  color: #a78bfa;
+}
+
+.mission-result h1 {
+  font-size: clamp(1.4rem, 3.2vw, 1.9rem);
+  text-wrap: balance;
+}
+
+.result-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result-numbers li {
+  padding: 0.6rem 0.4rem 0.5rem;
+  border-radius: 20px;
+}
+
+.result-numbers strong {
+  display: block;
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+.result-score { background-color: var(--biru-pastel); }
+.result-correct { background-color: var(--hijau-pastel); }
+.result-wrong { background-color: var(--merah-pastel); }
+.result-stars { background-color: var(--kuning-pastel); }
+
+.step-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Langkah 4: pembahasan */
+.review-list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.review-list > li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.8rem 1.25rem;
+  border-radius: 20px;
+}
+
+.review-list > .is-correct { background-color: var(--hijau-pastel); }
+.review-list > .is-incorrect { background-color: var(--merah-pastel); }
+.review-list .bi-check-lg { color: #15803d; }
+.review-list .bi-x-lg { color: var(--merah); }
+
+
+/* ---------- 8. MISI 2: DETEKTIF ---------- */
+
+.mission-intro .speech-bubble strong {
+  color: var(--ungu);
+}
+
+.mission-step.case-board {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-areas:
+    "atas    atas"
+    "dokumen bicara"
+    "dokumen alat";
+  grid-template-rows: auto auto 1fr;
+  gap: 0.9rem 1.5rem;
+  max-width: 1080px;
+}
+
+.case-header {
+  grid-area: atas;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.case-header h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+}
+
+.case-header h1 span:first-child {
+  color: var(--ungu);
+}
+
+.case-badges {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-badges li {
+  width: 40px;
+  border-radius: 50%;
+  background-color: var(--putih);
+  color: #64748b;
+  font-weight: 800;
+  line-height: 40px;
+  text-align: center;
+}
+
+.case-badges .is-current {
+  background-color: var(--ungu);
+  color: var(--putih);
+}
+
+.case-badges .is-correct {
+  background-color: var(--hijau);
+  color: var(--putih);
+}
+
+.case-badges .is-incorrect {
+  background-color: var(--merah);
+  color: var(--putih);
+}
+
+/* Detektif Miko berbicara */
+.case-talk {
+  grid-area: bicara;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.case-talk img {
+  width: 118px;
+}
+
+.case-talk .speech-bubble {
+  flex: 1;
+  background-color: var(--putih);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.case-talk .speech-bubble::before {
+  border-right-color: var(--putih);
+}
+
+.case-talk strong {
+  color: var(--ungu);
+  font-size: 1.25rem;
+}
+
+.case-talk p {
+  margin: 0.1rem 0 0;
+}
+
+.case-talk .btn {
+  margin: 0.6rem 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+/* Kotak alat */
+.case-tools {
+  grid-area: alat;
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+}
+
+.case-tools .quiz-option {
+  min-height: 66px;
+  animation: muncul 0.3s ease-out;
+}
+
+.tool-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--ungu-pastel);
+  color: var(--ungu);
+  font-size: 1.5rem;
+}
+
+.tools-waiting {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 4px dashed #a78bfa;
+  border-radius: 20px;
+  background-color: rgb(255 255 255 / 0.75);
+}
+
+.tools-waiting img {
+  animation: melayang 1.6s ease-in-out infinite;
+}
+
+/* Dokumen seperti di Word. Semua ukuran memakai em supaya bisa diperkecil di pembahasan. */
+.word-window {
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: #dfe5ef;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 18px;
+}
+
+#caseDocument {
+  grid-area: dokumen;
+}
+
+.word-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.45em 1em;
+  background-color: var(--biru);
+  color: var(--putih);
+  font-size: 0.9em;
+}
+
+/* Penggaris di atas halaman */
+.word-ruler {
+  height: 0.9em;
+  background: repeating-linear-gradient(90deg, #94a3b8 0 1px, transparent 1px 1.2em) 0 100% / 100% 45% no-repeat var(--putih);
+}
+
+.word-paper {
+  position: relative;
+  display: flow-root;
+  min-height: 21em;
+  margin: 1em 1.6em 0;
+  padding: 1.6em 1.8em;
+  background-color: var(--putih);
+  color: #111827;
+}
+
+.doc-part {
+  position: relative;
+  margin-bottom: 0.7em;
+  padding: 0.15em 0.3em;
+  border-radius: 6px;
+  outline: 3px dashed transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.2s, background-color 0.2s;
+}
+
+/* Judul yang rapi: di tengah, tebal, besar */
+.doc-title {
+  left: 50%;
+  width: max-content;
+  max-width: 100%;
+  transform: translateX(-50%);
+  font-size: 1.65em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  transition: left 0.7s, transform 0.7s, font-size 0.7s, color 0.7s, outline-color 0.2s;
+}
+
+.doc-paragraph {
+  text-align: justify;
+}
+
+.doc-list ul {
+  margin: 0;
+  list-style-type: disc;
+  padding-left: 1.5em;
+}
+
+.doc-table table {
+  width: 100%;
+}
+
+.doc-table td {
+  padding: 0.15em 0.6em;
+  border: 1px solid #475569;
+}
+
+.doc-table tr:first-child td {
+  background-color: var(--biru-pastel);
+  font-weight: 700;
+}
+
+/* Tampilan bagian dokumen (dipakai oleh problemLook dan look di data.js) */
+.doc-part.is-left { left: 0; transform: none; text-align: left; }
+.doc-part.is-right { left: 100%; transform: translateX(-100%); text-align: right; }
+.doc-part.is-thin { font-weight: 400; }
+.doc-part.is-italic { font-style: italic; }
+.doc-part.is-underlined { text-decoration: underline; }
+.doc-part.is-small { font-size: 1em; }
+.doc-part.is-big { font-size: 2.05em; }
+.doc-part.is-blue { color: #1d4ed8; }
+.doc-part.is-deleted span { visibility: hidden; }
+
+.doc-part.is-messy span { display: block; }
+.doc-part.is-messy span:nth-child(1) { text-align: right; }
+.doc-part.is-messy span:nth-child(2) { padding-left: 1em; text-align: left; }
+.doc-part.is-messy span:nth-child(3) { text-align: center; }
+.doc-part.is-messy span:nth-child(4) { padding-right: 2em; text-align: right; }
+
+.doc-part.is-random span:nth-child(odd) { font-size: 1.35em; line-height: 1.15; }
+.doc-part.is-random span:nth-child(even) { font-size: 0.8em; }
+
+/* Kursor kaca pembesar saat mencari kesalahan */
+.is-searching .word-paper,
+.is-searching .doc-part {
+  cursor: url("../assets/images/magnifier.svg") 19 19, zoom-in;
+}
+
+.is-searching .doc-part:hover,
+.is-searching .doc-part:focus-visible {
+  outline-color: #a78bfa;
+  background-color: var(--ungu-pastel);
+}
+
+.doc-part.is-hinted {
+  animation: petunjuk 1s ease-in-out infinite;
+}
+
+.doc-part.is-found {
+  outline-color: var(--merah);
+  background-color: var(--merah-pastel);
+}
+
+.doc-part.is-found.is-fixed {
+  outline-color: var(--hijau);
+  background-color: var(--hijau-pastel);
+}
+
+/* Judul sudah memakai transform untuk posisinya, jadi goyangannya dibuat dengan margin */
+.doc-part.is-shaking {
+  animation: goyang-margin 0.35s;
+}
+
+/* Stempel saat kasus terpecahkan */
+.case-stamp {
+  position: absolute;
+  right: 0.7em;
+  bottom: 0.6em;
+  padding: 0.05em 0.6em;
+  border: 5px solid var(--hijau);
+  border-radius: 12px;
+  background-color: var(--putih);
+  color: var(--hijau);
+  font-family: "Baloo 2", "Comic Sans MS", sans-serif;
+  font-size: 1.7em;
+  font-weight: 800;
+  transform: rotate(-10deg);
+  animation: stempel 0.45s ease-in 0.6s backwards;
+}
+
+/* Dokumen kecil di pembahasan */
+.case-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.case-compare .word-window {
+  font-size: 12px;
+}
+
+.case-compare .word-paper {
+  min-height: 15em;
+}
+
+
+/* ---------- 9. MISI 3: PRAKTIK LANGSUNG ---------- */
+
+.poster-intro .mascot-talk img {
+  width: clamp(150px, 38vw, 370px);
+  animation: none;
+}
+
+.mission-step.poster-task {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  max-width: 1140px;
+}
+
+/* Pesan ramah saat guru meminta perbaikan */
+.revise-message {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  border-radius: 24px;
+  background-color: var(--kuning-pastel);
+}
+
+.revise-message img {
+  width: 64px;
+}
+
+/* Kartu misi */
+.task-card,
+.checklist-card {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-radius: 28px;
+  background-color: var(--putih);
+}
+
+.task-card h2,
+.checklist-card h2 {
+  margin: 1.1rem 0 0.6rem;
+  font-size: 1.3rem;
+}
+
+.task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: -1.25rem -1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 28px 28px 0 0;
+  background-color: var(--hijau-pastel);
+}
+
+.task-header h1 {
+  color: #15803d;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.1;
+}
+
+.task-header p {
+  font-size: 1.05rem;
+}
+
+.poster-thumbnail {
+  flex-shrink: 0;
+  width: 190px;
+  font-size: 7px;
+  transform: rotate(3deg);
+}
+
+.task-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-tiles li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 18px;
+  background-color: #f1f5ff;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.task-tiles strong {
+  display: block;
+  font-size: 1.08rem;
+}
+
+#posterContents .tool-icon {
+  background-color: var(--hijau-pastel);
+  color: #15803d;
+}
+
+.task-extras {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.25rem 1rem;
+  border-radius: 20px;
+  background-color: var(--kuning-pastel);
+  font-size: 1.05rem;
+}
+
+.task-extras h2 {
+  margin: 0;
+}
+
+.task-extras p {
+  margin-bottom: 0.4rem;
+}
+
+.task-extras ul {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-extras i {
+  margin-right: 0.3rem;
+  color: #a16207;
+}
+
+/* Checklist tetap terlihat saat lembar tugas digulir */
+.checklist-card {
+  position: sticky;
+  top: 0.75rem;
+  padding: 1rem 1.25rem 1.1rem;
+}
+
+.checklist-card h2 {
+  margin: 0;
+}
+
+.checklist-card > p {
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+}
+
+.checklist-card .progress-bar {
+  background-color: var(--hijau);
+}
+
+.checklist-card .btn {
+  width: 100%;
+  margin-top: 0.6rem;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.28rem 0.5rem;
+  border-radius: 12px;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.checklist-item:first-child {
+  margin-top: 0.4rem;
+}
+
+.checklist-item:hover {
+  background-color: #f1f5ff;
+}
+
+.checklist-item:has(:checked) {
+  color: #15803d;
+}
+
+.checklist-item input,
+.teacher-confirm input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--hijau);
+}
+
+.checklist-item input:checked {
+  animation: lompat 0.35s ease-out;
+}
+
+.checklist-hint {
+  margin: 0.6rem 0 0;
+  text-align: center;
+}
+
+/* Tombol yang belum bisa ditekan */
+.btn-game:disabled {
+  background-color: #cbd5e1;
+  color: #475569;
+  box-shadow: 0 6px 0 #94a3b8;
+  opacity: 1;
+}
+
+/* Dua bintang dari guru */
+.star-show i + i {
+  margin-left: 0.5rem;
+  animation-delay: 0.25s;
+  animation-fill-mode: backwards;
+}
+
+.complete-message {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+/* Tampilan tambahan untuk contoh poster */
+.doc-part.is-bold { font-weight: 700; }
+.doc-part.is-close { margin-bottom: 0; }
+
+#posterExample {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto 1.25rem;
+  font-size: 14px;
+}
+
+#posterExample .word-paper {
+  min-height: 0;
+  padding-bottom: 1.2em;
+}
+
+/* Modal validasi guru */
+.teacher-note {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 18px;
+  background-color: var(--kuning-pastel);
+}
+
+.teacher-note i {
+  color: #a16207;
+  font-size: 1.6rem;
+}
+
+.teacher-summary {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 0.75rem;
+}
+
+.teacher-summary dt {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.teacher-summary dd {
+  margin: 0;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+#teacherModal .btn-close {
+  margin-left: auto;
+}
+
+#teacherModal .teacher-checklist {
+  columns: 2;
+  background-color: #f1f5ff;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.teacher-checklist i {
+  color: #15803d;
+}
+
+.teacher-confirm {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.modal-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+
+/* ---------- 10. MISI 4: CHAMPION CHALLENGE ---------- */
+
+#championChallenge {
+  max-width: 1000px;
+}
+
+/* Jalan menuju trofi */
+.trophy-road {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 1rem;
+  padding: 0;
+  background: radial-gradient(circle, var(--putih) 3px, transparent 4px) center / 18px 8px repeat-x;
+  list-style: none;
+}
+
+.trophy-road li {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 4px solid var(--putih);
+  border-radius: 50%;
+  background-color: var(--putih);
+  color: #64748b;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.trophy-road .is-current {
+  background-color: var(--ungu);
+  color: var(--putih);
+  animation: berdenyut 1.4s infinite;
+}
+
+.trophy-road .is-correct {
+  background-color: var(--hijau);
+  color: #fde047;
+}
+
+.trophy-road .is-incorrect {
+  background-color: #64748b;
+  color: var(--putih);
+}
+
+.trophy-road .road-trophy {
+  width: 60px;
+  height: 60px;
+  color: #94a3b8;
+  font-size: 1.9rem;
+}
+
+.trophy-road .is-reached {
+  background-color: var(--kuning-pastel);
+  color: #eab308;
+  animation: lompat 0.6s ease-out;
+}
+
+/* Kartu tantangan, warnanya berbeda di setiap soal */
+.challenge-card {
+  --warna-kartu: var(--biru);
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  align-items: center;
+  gap: 2rem;
+  min-height: 262px;
+  padding: 1.25rem 1.75rem;
+  border-radius: 32px;
+  background-color: var(--warna-kartu);
+  color: var(--putih);
+}
+
+/* Tiap kartu muncul dengan animasinya sendiri (nama berbeda supaya animasi terulang) */
+.challenge-1 { animation: kartu-ganjil 0.5s ease-out; }
+.challenge-2 { --warna-kartu: var(--ungu); animation: kartu-genap 0.5s ease-out; }
+.challenge-3 { --warna-kartu: #be185d; animation: kartu-ganjil 0.5s ease-out; }
+.challenge-4 { --warna-kartu: #b91c1c; animation: kartu-genap 0.5s ease-out; }
+.challenge-5 { --warna-kartu: #0f766e; animation: kartu-ganjil 0.5s ease-out; }
+
+.challenge-card.is-correct { animation: senang 0.6s ease-out; }
+.challenge-card.is-incorrect { animation: goyang 0.35s; }
+
+/* Laptop */
+.laptop::after {
+  content: "";
+  display: block;
+  width: 112%;
+  height: 16px;
+  margin-left: -6%;
+  border-radius: 4px 4px 16px 16px;
+  background-color: #cbd5e1;
+}
+
+.laptop {
+  padding: 0 6%;
+}
+
+.laptop-screen {
+  position: relative;
+  display: grid;
+  align-content: center;
+  height: 180px;
+  padding: 1rem;
+  border: 10px solid var(--teks);
+  border-bottom-width: 14px;
+  border-radius: 16px 16px 0 0;
+  background-color: var(--putih);
+  color: #111827;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  text-align: center;
+}
+
+.laptop-screen .doc-title {
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+#challengeIcon {
+  position: absolute;
+  top: -26px;
+  left: -26px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 4px solid var(--putih);
+  border-radius: 18px;
+  background-color: var(--kuning);
+  color: var(--teks);
+  font-size: 1.7rem;
+  animation: melayang 3s ease-in-out infinite;
+}
+
+#challengeNote {
+  color: #475569;
+  font-size: 1.05rem;
+}
+
+.challenge-card:is(.is-correct, .is-incorrect) #challengeNote {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.challenge-number {
+  display: inline-block;
+  padding: 0.1rem 1rem;
+  border-radius: 999px;
+  background-color: var(--kuning);
+  color: var(--teks);
+  font-weight: 800;
+}
+
+.challenge-talk h1 {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.challenge-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-top: 0.8rem;
+  padding: 0.7rem 1.1rem 0.9rem;
+  border-radius: 20px;
+  background-color: var(--putih);
+  color: var(--teks);
+  line-height: 1.3;
+  animation: muncul 0.3s ease-out;
+}
+
+.challenge-feedback strong {
+  font-size: 1.2rem;
+}
+
+.challenge-feedback p {
+  margin: 0;
+}
+
+/* Pilihan jawaban berupa kartu besar */
+.challenge-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.challenge-option {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 148px;
+  background-color: var(--putih);
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.option-picture {
+  display: grid;
+  place-items: center;
+  height: 62px;
+  color: var(--ungu);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+span.option-picture {
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-weight: 400;
+}
+
+.challenge-option:disabled .option-picture {
+  color: #94a3b8;
+}
+
+.challenge-option:is(.is-correct, .is-incorrect) .option-picture {
+  color: var(--teks);
+}
+
+.challenge-option .option-mark {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.8rem;
+}
+
+.challenge-option.is-correct {
+  animation: lompat-kecil 0.5s ease-out;
+}
+
+.doc-part.is-red { color: #dc2626; }
+
+/* Tombol HALAMAN JUARA di peta */
+#mapFinalLink {
+  margin-left: auto;
+}
+
+
+/* ---------- 11. FINAL PAGE DAN SERTIFIKAT ---------- */
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  top: -20px;
+  width: 11px;
+  height: 18px;
+  border-radius: 3px;
+  opacity: 0;
+  animation: confetti-jatuh 4s linear 3;
+}
+
+.final-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1080px;
+  margin: 0 auto 1.25rem;
+}
+
+.final-hero img {
+  width: 100%;
+}
+
+.final-hero h1 {
+  color: var(--biru);
+  font-size: clamp(2.1rem, 5vw, 3.9rem);
+  line-height: 1;
+  text-shadow:
+    -3px -3px 0 #fff, 3px -3px 0 #fff, -3px 3px 0 #fff, 3px 3px 0 #fff,
+    0 -4px 0 #fff, 4px 0 0 #fff, -4px 0 0 #fff, 0 4px 0 #fff,
+    0 8px 0 #a5b4fc;
+}
+
+.final-hero .tagline {
+  margin-top: 1.25rem;
+}
+
+/* Kartu hasil pemain */
+.player-result {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  border-radius: 28px;
+  background-color: var(--putih);
+}
+
+.result-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+}
+
+.result-profile > img {
+  width: 104px;
+  border: 5px solid var(--kuning);
+  border-radius: 50%;
+}
+
+.result-name {
+  display: block;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.result-title {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.15rem 1.1rem;
+  border-radius: 999px;
+  background-color: var(--ungu);
+  color: #fde047;
+  font-weight: 800;
+}
+
+.result-profile dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 0 auto;
+}
+
+.result-profile dl div {
+  padding: 0.5rem 1.1rem;
+  border-radius: 18px;
+  background-color: var(--biru-pastel);
+}
+
+.result-profile dl div:first-child {
+  background-color: var(--kuning-pastel);
+}
+
+.result-profile dt {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.result-profile dd {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.result-star-row i,
+.result-missions i {
+  color: #eab308;
+}
+
+.result-missions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result-missions li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 0.5rem;
+  border-radius: 20px;
+  background-color: #f1f5ff;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.result-missions img {
+  width: 96px;
+}
+
+.result-missions strong {
+  margin-top: auto;
+  font-size: 1.15rem;
+}
+
+.final-buttons {
+  margin: 1.5rem 0;
+}
+
+.certificate-heading {
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.certificate-preview {
+  max-width: 900px;
+  margin: 0 auto 1rem;
+}
+
+/* Sertifikat. Satuan cqw = persen dari lebar sertifikat,
+   jadi semua ukurannya ikut membesar saat dicetak di kertas A4. */
+.certificate {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 297 / 210;
+  overflow: hidden;
+  color: #1e2a5a;
+  text-align: center;
+}
+
+.certificate-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.certificate-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8.2cqw 13cqw 0;
+  font-size: 2.1cqw;
+  line-height: 1.3;
+}
+
+.certificate-content p {
+  margin: 0;
+}
+
+.certificate-content .certificate-type {
+  color: #7c3aed;
+  font-size: 2.5cqw;
+  font-weight: 800;
+}
+
+.certificate-content h2 {
+  margin: 0.4cqw 0 2.1cqw;
+  color: #2563eb;
+  font-size: 4.1cqw;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.certificate-content .certificate-name {
+  min-width: 50cqw;
+  margin: 0.3cqw 0 1.6cqw;
+  padding-bottom: 0.2cqw;
+  border-bottom: 0.35cqw solid #facc15;
+  font-size: 7cqw;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.certificate-content .certificate-name.is-long {
+  font-size: 4cqw;
+  line-height: 2;
+}
+
+.certificate-text {
+  max-width: 68cqw;
+}
+
+.certificate-award {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  margin-top: 2.2cqw;
+  text-align: left;
+}
+
+.certificate-award img {
+  width: 13.5cqw;
+  border: 0.6cqw solid #facc15;
+  border-radius: 50%;
+}
+
+.certificate-award span,
+.certificate-award strong {
+  display: block;
+}
+
+.certificate-award strong {
+  color: #7c3aed;
+  font-size: 3.6cqw;
+  line-height: 1.1;
+}
+
+.certificate-stars {
+  color: #eab308;
+  font-size: 3.2cqw;
+  line-height: 1.2;
+}
+
+.certificate-footer {
+  position: absolute;
+  right: 15cqw;
+  bottom: 7.9cqw;
+  left: 15cqw;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.6cqw;
+}
+
+.certificate-footer div {
+  width: 26cqw;
+}
+
+/* Baris atas berisi tanggal, atau dibiarkan kosong untuk tanda tangan */
+.certificate-footer strong {
+  display: block;
+  height: 3cqw;
+  border-bottom: 0.2cqw solid #1e2a5a;
+  font-size: 1.9cqw;
+}
+
+
+/* ---------- 12. REKAP KELAS ---------- */
+
+.recap-link {
+  display: inline-block;
+  margin-top: 0.9rem;
+  color: var(--teks);
+  font-size: 0.95rem;
+}
+
+.recap-card {
+  max-width: 1080px;
+  margin: 1.1rem auto 0;
+}
+
+.recap-table {
+  width: 100%;
+  margin-bottom: 1.25rem;
+  font-size: 1.05rem;
+}
+
+.recap-table th,
+.recap-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 2px solid var(--biru-pastel);
+}
+
+.recap-table th {
+  background-color: var(--biru-pastel);
+  font-weight: 800;
+}
+
+.recap-table img {
+  width: 48px;
+}
+
+.recap-name {
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.btn-detail {
+  padding: 0.2rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--ungu-pastel);
+  color: var(--ungu);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.btn-detail:hover {
+  background-color: #ddd6fe;
+}
+
+.recap-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+#detailModal .player-result {
+  padding: 0;
+  margin-bottom: 1.25rem;
+}
+
+.btn-game-red {
+  --bayangan: #881337;
+}
+
+.btn-game-red,
+.btn-game-red.btn:is(:hover, :active, :focus-visible) {
+  background-color: var(--merah);
+  color: var(--putih);
+}
+
+
+/* ---------- 13. MODAL ---------- */
+
+.game-modal .modal-content {
+  animation: muncul 0.25s ease-out;
+  padding: 1.5rem 1.75rem 1.75rem;
+  border: 0;
+  border-radius: 28px;
+  color: var(--teks);
+}
+
+.modal-mascot {
+  width: 110px;
+  margin: 0 auto 0.5rem;
+}
+
+.game-modal h2 {
+  text-align: center;
+}
+
+.game-modal .modal-content > ul {
+  padding: 0.75rem 1rem;
+  border-radius: 18px;
+  background-color: var(--ungu-pastel);
+  list-style: none;
+}
+
+
+/* ---------- 14. ANIMASI ---------- */
+
+@keyframes muncul {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes melayang {
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes lompat {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.15); }
+}
+
+@keyframes goyang {
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+
+@keyframes berdenyut {
+  50% { box-shadow: 0 0 0 7px var(--kuning); transform: scale(1.12); }
+}
+
+@keyframes bintang-datang {
+  0% { transform: scale(0) rotate(-180deg); }
+  70% { transform: scale(1.25) rotate(15deg); }
+}
+
+@keyframes bintang-terbang {
+  0% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--arah)) translateX(40px) scale(0.4); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--arah)) translateX(190px) scale(1.2); }
+}
+
+@keyframes goyang-margin {
+  25% { margin-left: -7px; }
+  75% { margin-left: 7px; }
+}
+
+@keyframes petunjuk {
+  50% { outline-color: var(--kuning); background-color: var(--kuning-pastel); }
+}
+
+@keyframes stempel {
+  0% { opacity: 0; transform: rotate(-10deg) scale(3); }
+}
+
+@keyframes kartu-ganjil {
+  from { opacity: 0; transform: translateX(60px) rotate(3deg); }
+}
+
+@keyframes kartu-genap {
+  from { opacity: 0; transform: translateX(-60px) rotate(-3deg); }
+}
+
+@keyframes senang {
+  30% { transform: translateY(-10px) rotate(-1deg); }
+  60% { transform: translateY(0) rotate(1deg); }
+}
+
+@keyframes lompat-kecil {
+  40% { transform: scale(1.07); }
+}
+
+@keyframes confetti-jatuh {
+  0% { opacity: 1; transform: translateY(0) rotate(0); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(105vh) rotate(720deg); }
+}
+
+/* Matikan animasi jika pengguna memilih "kurangi gerakan" di komputernya */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ---------- 15. LAYAR KECIL (tablet dan smartphone) ---------- */
+
+@media (max-width: 991px) {
+  .landing {
+    grid-template-columns: 1fr;
+    grid-template-areas: "judul" "gambar" "isi";
+    text-align: center;
+  }
+
+  .landing-art {
+    width: min(100%, 460px);
+    margin: 0 auto 1.25rem;
+  }
+
+  .landing-mascot {
+    left: 0;
+  }
+
+  .landing-body {
+    padding: 1.25rem;
+    border-radius: 28px;
+    background-color: rgb(255 255 255 / 0.85);
+  }
+
+  .landing-buttons,
+  .game-facts {
+    justify-content: center;
+  }
+
+  .mission-step.poster-task {
+    grid-template-columns: 1fr;
+  }
+
+  .checklist-card {
+    position: static;
+  }
+
+  /* Header: progress bar turun ke baris kedua */
+  .game-header .container {
+    flex-wrap: wrap;
+  }
+
+  .header-progress {
+    order: 1;
+    width: 100%;
+  }
+
+  /* Pulau disusun dari atas ke bawah, dihubungkan jalur lurus */
+  .map-route {
+    display: none;
+  }
+
+  .mission-list {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .mission-list li:nth-child(odd) {
+    margin-top: 0;
+  }
+
+  .mission-list li {
+    position: relative;
+  }
+
+  .mission-list li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: 2.5rem;
+    border-left: 8px dotted var(--putih);
+  }
+
+  .mission-list li:has(.is-completed)::after {
+    border-color: var(--kuning);
+  }
+
+  .location {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .location-info {
+    margin: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .setup {
+    grid-template-columns: 1fr;
+  }
+
+  .setup-choices,
+  .player-preview {
+    padding: 1rem;
+  }
+
+  .mascot-talk {
+    gap: 1rem;
+  }
+
+  .mascot-talk img {
+    width: 64px;
+  }
+
+  .speech-bubble {
+    font-size: 1.2rem;
+  }
+
+  .map-story .speech-bubble {
+    font-size: 1.05rem;
+  }
+
+  .quiz-card {
+    padding: 1rem;
+  }
+
+  .mission-intro .mascot-talk {
+    gap: 1.25rem;
+  }
+
+  .mission-intro .speech-bubble {
+    padding: 1rem;
+    font-size: 1.15rem;
+  }
+
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-option {
+    min-height: 60px;
+  }
+
+  .quiz-question i {
+    width: 64px;
+    height: 64px;
+    font-size: 2.2rem;
+  }
+
+  .quiz-help,
+  .quiz-feedback {
+    flex-wrap: wrap;
+  }
+
+  .quiz-feedback > div {
+    flex: 1;
+  }
+
+  .quiz-feedback .btn {
+    width: 100%;
+  }
+
+  .result-numbers {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mission-step.case-board {
+    grid-template-columns: 1fr;
+    grid-template-areas: "atas" "bicara" "dokumen" "alat";
+    grid-template-rows: none;
+  }
+
+  .case-talk img {
+    width: 84px;
+  }
+
+  .case-talk .speech-bubble {
+    padding: 0.6rem 1rem;
+    font-size: 1.05rem;
+  }
+
+  .word-window {
+    font-size: 15px;
+  }
+
+  .word-paper {
+    min-height: 15em;
+    margin: 0.8em 0.8em 0;
+    padding: 1.2em 1.2em 3.8em;
+  }
+
+  .case-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .final-hero {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .final-hero h1 {
+    font-size: min(8.6vw, 3.4rem);
+  }
+
+  .final-hero img {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .player-result {
+    padding: 1rem;
+  }
+
+  .result-profile dl {
+    margin: 0;
+  }
+
+  .result-missions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .challenge-card {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .laptop {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .laptop-screen {
+    height: 130px;
+  }
+
+  .laptop-screen .doc-title {
+    font-size: 1.6rem;
+  }
+
+  .challenge-options {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .challenge-option {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 1rem;
+    min-height: 76px;
+    font-size: 1.2rem;
+    text-align: left;
+  }
+
+  .option-picture {
+    width: 62px;
+    height: 48px;
+    font-size: 2.2rem;
+  }
+
+  .challenge-option .option-mark {
+    position: static;
+  }
+
+  .trophy-road li {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .trophy-road .road-trophy {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+
+  .map-story {
+    flex-wrap: wrap;
+  }
+
+  .map-story .speech-bubble {
+    flex: 1;
+  }
+
+  #mapFinalLink {
+    margin: 0 auto;
+  }
+
+  .task-tiles,
+  .teacher-summary {
+    grid-template-columns: 1fr;
+  }
+
+  #teacherModal .teacher-checklist {
+    columns: 1;
+  }
+
+  .poster-thumbnail {
+    display: none;
+  }
+
+  .poster-intro .mascot-talk {
+    flex-direction: column;
+  }
+
+  .poster-intro .mascot-talk img {
+    width: 260px;
+  }
+
+  .poster-intro .speech-bubble::before {
+    display: none;
+  }
+
+  .header-logo > span,
+  .header-stars > span {
+    font-size: 0;
+  }
+
+  .header-stars strong {
+    font-size: 1.1rem;
+  }
+
+  .header-player {
+    justify-content: flex-start;
+  }
+
+  .location-badge {
+    width: 34px;
+    height: 34px;
+    border-width: 3px;
+    font-size: 1.05rem;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-logo {
+    display: none;
+  }
+
+  .mission-map {
+    padding: 1rem 0.6rem;
+  }
+
+  .location {
+    gap: 0.4rem;
+  }
+}
+
+
+/* ---------- 16. CETAK ---------- */
+
+/* Di layar, area cetak disembunyikan */
+#printArea {
+  display: none;
+}
+
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  /* Jika area cetak berisi, sembunyikan seluruh bagian game yang lain */
+  body:has(#printArea:not(:empty)) > *:not(#printArea) {
+    display: none !important;
+  }
+
+  body,
+  html {
+    min-height: 0;
+    background: none;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  #printArea {
+    display: block;
+  }
+
+  /* Warna latar ikut tercetak */
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Sedikit lebih pendek dari A4 (210 mm) supaya tidak muncul halaman kedua */
+  #printArea .certificate {
+    width: 296mm;
+    height: 209mm;
+  }
+
+  .recap-print {
+    padding: 15mm;
+  }
+
+  .recap-print tr {
+    break-inside: avoid;
+  }
+}
