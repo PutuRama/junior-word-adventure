@@ -780,6 +780,33 @@ h1, h2, legend, strong {
   text-decoration: none;
 }
 
+/* Tombol suara, selalu ada di pojok kanan bawah */
+.sound-button {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--putih);
+  color: var(--ungu);
+  font-size: 1.6rem;
+  box-shadow: 0 5px 0 #a5b4fc;
+}
+
+.sound-button:hover {
+  background-color: var(--ungu-pastel);
+}
+
+.sound-button:focus-visible {
+  outline: 4px solid var(--kuning);
+  outline-offset: 3px;
+}
+
 /* Pesan singkat dari maskot */
 .mascot-toast.show {
   display: flex;

@@ -71,6 +71,7 @@ junior-word-adventure/
 │   └── app.js          Logika game
 └── assets/
     ├── images/         Gambar
+    ├── sounds/         Musik dan efek suara
     └── icons/          Ikon
 ```
 

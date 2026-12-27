@@ -14,7 +14,8 @@
 // 9. Misi 4: Word Champion Challenge
 // 10. Final Page dan sertifikat
 // 11. Rekap kelas
-// 12. Menjalankan game
+// 12. Musik dan efek suara
+// 13. Menjalankan game
 // =========================================
 
 
@@ -26,6 +27,7 @@ const MAX_NAME_LENGTH = 20;
 // Satu-satunya tempat menyimpan data permainan:
 // - players: daftar semua pemain, masing-masing punya progres sendiri
 // - activePlayerId: id pemain yang sedang bermain
+// - isMuted: true jika suara dimatikan (belum ada = suara menyala)
 // - classRecap: hasil akhir setiap pemain yang sudah menyelesaikan semua misi
 let gameState = loadGameState();
 
@@ -1516,7 +1518,59 @@ document.getElementById("printDetailCertificate").addEventListener("click", () =
 document.getElementById("confirmDeleteRecap").addEventListener("click", deleteClassRecap);
 
 
-// ---------- 12. MENJALANKAN GAME ----------
+// ---------- 12. MUSIK DAN EFEK SUARA ----------
+
+const music = new Audio("assets/sounds/music.mp3");
+const clickSound = new Audio("assets/sounds/click.mp3");
+const soundButton = document.getElementById("soundButton");
+
+music.loop = true;
+music.volume = 0.25; // 0 = tidak terdengar, 1 = paling keras
+clickSound.volume = 0.5;
+
+// Memutar suara, kecuali jika suara sedang dimatikan.
+// Browser menolak suara sebelum pemain mengklik sesuatu. Itu normal, jadi diabaikan.
+function playSound(sound) {
+  if (!gameState.isMuted) {
+    sound.play().catch(() => {});
+  }
+}
+
+function updateSoundButton() {
+  const label = gameState.isMuted ? "Nyalakan suara" : "Matikan suara";
+
+  soundButton.innerHTML = `<i class="bi ${gameState.isMuted ? "bi-volume-mute-fill" : "bi-volume-up-fill"}"></i>`;
+  soundButton.title = label;
+  soundButton.setAttribute("aria-label", label);
+}
+
+soundButton.addEventListener("click", () => {
+  gameState.isMuted = !gameState.isMuted;
+  saveGameState();
+  updateSoundButton();
+
+  if (gameState.isMuted) {
+    music.pause();
+  }
+});
+
+// Setiap klik pada tombol, link, atau pilihan membunyikan efek klik.
+// Klik pertama sekaligus memulai musik.
+document.addEventListener("click", event => {
+  playSound(music);
+
+  if (event.target.closest("button, a, input[type=radio], input[type=checkbox], .doc-part")) {
+    clickSound.currentTime = 0; // ulang dari awal jika masih berbunyi
+    playSound(clickSound);
+  }
+});
+
+// Musik berhenti saat murid pindah ke Microsoft Word, lalu lanjut saat kembali
+window.addEventListener("blur", () => music.pause());
+window.addEventListener("focus", () => playSound(music));
+
+
+// ---------- 13. MENJALANKAN GAME ----------
 
 // Anak-anak sering mengklik dua kali. Klik kedua diabaikan, supaya tidak
 // menekan tombol lain yang baru saja muncul di tempat yang sama.
@@ -1530,5 +1584,6 @@ document.addEventListener("click", event => {
 
 renderAvatarCards();
 renderPosterTask();
+updateSoundButton();
 window.addEventListener("hashchange", showCurrentPage);
 showCurrentPage();
